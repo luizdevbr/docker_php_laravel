@@ -9,6 +9,8 @@ services:
       - ./project:/var/www/html
     networks:
       - laravel_network
+    ports:
+      - "5173:5173"
 
   # NginX
   laravel_nginx:
