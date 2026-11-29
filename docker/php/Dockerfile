@@ -1,5 +1,5 @@
 # imagem base
-FROM php:8.4-fpm-alpine
+FROM php:8.5.13-fpm-alpine
 
 # instalação de dependências e extensões
 RUN apk update && apk add --no-cache \
