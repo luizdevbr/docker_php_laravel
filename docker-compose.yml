@@ -1,53 +1,53 @@
+
 services:
 
   # PHP
-  laravel_php:
-    build:
-      context: ./docker/php
-    container_name: laravel_php
+  laravel_php: # ALTERAR: nome do serviço PHP. Deve acompanhar o fastcgi_pass do Nginx.
+    image: laravel-php:8.5 # UTILIZA A IMAGEM PHP COMPARTILHADA (construída uma vez).
+    container_name: laravel_php # ALTERAR: nome do container. Precisa ser único entre projetos.
     volumes:
-      - ./project:/var/www/html
+      - ./project:/var/www/html # ALTERAR: ./project se mudar o nome da pasta do Laravel.
     networks:
-      - laravel_network
+      - laravel_network # ALTERAR: acompanhar o nome da rede abaixo.
     ports:
-      - "5173:5173"
+      - "5173:5173" # ALTERAR: porta se houver conflito com outro projeto que utilize Vite.
 
   # NginX
-  laravel_nginx:
+  laravel_nginx: # ALTERAR: nome do serviço Nginx.
     image: nginx:stable-alpine3.24
-    container_name: laravel_nginx
+    container_name: laravel_nginx # ALTERAR: nome do container. Precisa ser único entre projetos.
     volumes:
-      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
-      - ./project:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf # ALTERAR: somente se mudar a localização do arquivo.
+      - ./project:/var/www/html # ALTERAR: deve apontar para a mesma pasta do Laravel utilizada no PHP.
     ports:
-      - "80:80"
+      - "80:80" # ALTERAR: primeira porta se houver conflito com outro projeto.
     networks:
-      - laravel_network
+      - laravel_network # ALTERAR: acompanhar o nome da rede abaixo.
     depends_on:
-      - laravel_php
+      - laravel_php # ALTERAR: deve ser igual ao nome do serviço PHP.
 
   # MySQL
-  laravel_mysql:
+  laravel_mysql: # ALTERAR: nome do serviço MySQL.
     image: mysql:9.7.2
-    container_name: laravel_mysql
+    container_name: laravel_mysql # ALTERAR: nome do container. Precisa ser único entre projetos.
     ports:
-      - "3306:3306"
+      - "3306:3306" # ALTERAR: primeira porta se houver conflito com outro projeto.
     environment:
-        MYSQL_ROOT_PASSWORD: root
-        MYSQL_DATABASE: laravel
-        MYSQL_USER: laravel
-        MYSQL_PASSWORD: laravel
+        MYSQL_ROOT_PASSWORD: root # ALTERAR: senha do usuário root.
+        MYSQL_DATABASE: laravel # ALTERAR: nome do banco de dados.
+        MYSQL_USER: laravel # ALTERAR: usuário do banco.
+        MYSQL_PASSWORD: laravel # ALTERAR: senha do usuário do banco.
     networks:
-      - laravel_network
+      - laravel_network # ALTERAR: acompanhar o nome da rede abaixo.
     volumes:
-      - mysql_data:/var/lib/mysql
+      - mysql_data:/var/lib/mysql # ALTERAR: nome do volume se quiser um volume exclusivo para este projeto.
 
 # network
 networks:
-  laravel_network:
+  laravel_network: # ALTERAR: nome da rede. Deve acompanhar as referências acima.
     driver: bridge
-    name: laravel_network
+    name: laravel_network # ALTERAR: nome real da rede Docker.
 
 # volumes
 volumes:
-  mysql_data:
+  mysql_data: # ALTERAR: deve acompanhar o volume configurado no MySQL.
