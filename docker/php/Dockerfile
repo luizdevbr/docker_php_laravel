@@ -1,5 +1,5 @@
 # imagem base
-FROM php:8.5.13-fpm-alpine
+FROM php:8.5.13-fpm-alpine # [OPCIONAL] Altere somente se quiser atualizar ou trocar a versão do PHP.
 
 # instalação de dependências e extensões
 RUN apk update && apk add --no-cache \
