@@ -60,13 +60,13 @@ Não é necessário instalar PHP, Composer, MySQL ou Nginx diretamente no sistem
 ### 1. Clonar o repositório
 
 ```bash
-git clone https://github.com/SEU_USUARIO/php-docker-template.git
+git clone https://github.com/luizdevbr/docker_php_laravel.git
 ```
 
 Entre no diretório:
 
 ```bash
-cd php-docker-template
+cd docker_php_laravel
 ```
 
 ### 2. Configurar o projeto
