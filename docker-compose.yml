@@ -1,51 +1,52 @@
 services:
 
   # PHP
-  laravel_php: # [VÁRIOS PROJETOS] Pode manter o mesmo nome se cada projeto tiver sua própria rede. Se compartilhar uma rede, evite nomes repetidos.
-    image: laravel-php:8.5 # [NÃO ALTERAR] Imagem PHP compartilhada.
-    container_name: laravel_php # [VÁRIOS PROJETOS] OBRIGATÓRIO mudar para um nome exclusivo em cada projeto.
+  
+  php: # [VÁRIOS PROJETOS] Pode manter o mesmo nome se cada projeto tiver sua própria rede. Se compartilhar uma rede, evite nomes repetidos.
+    image: php-custom:8.5 # [NÃO ALTERAR] Imagem PHP compartilhada.
+    container_name: meu_projeto_php # [VÁRIOS PROJETOS] OBRIGATÓRIO mudar para um nome exclusivo em cada projeto.
     volumes:
-      - ./project:/var/www/html # [NÃO ALTERAR] Pode manter se a pasta Laravel se chamar project.
+      - ./project:/var/www/html # [NÃO ALTERAR] Pode manter se a pasta do projeto se chamar project.
     networks:
-      - laravel_network # [VÁRIOS PROJETOS] Pode repetir se cada projeto tiver sua própria rede.
+      - php_network # [VÁRIOS PROJETOS] Pode repetir se cada projeto tiver sua própria rede.
     ports:
       - "5173:5173" # [VÁRIOS PROJETOS] OBRIGATÓRIO mudar a porta da esquerda se houver conflito com outro projeto.
 
   # NginX
-  laravel_nginx: # [VÁRIOS PROJETOS] Pode manter o mesmo nome se cada projeto tiver sua própria rede.
+  nginx: # [VÁRIOS PROJETOS] Pode manter o mesmo nome se cada projeto tiver sua própria rede.
     image: nginx:stable-alpine3.24 # [NÃO ALTERAR] Imagem do Nginx.
-    container_name: laravel_nginx # [VÁRIOS PROJETOS] OBRIGATÓRIO mudar para um nome exclusivo em cada projeto.
+    container_name: meu_projeto_nginx # [VÁRIOS PROJETOS] OBRIGATÓRIO mudar para um nome exclusivo em cada projeto.
     volumes:
       - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf # [NÃO ALTERAR] Caminho da configuração do Nginx.
-      - ./project:/var/www/html # [NÃO ALTERAR] Deve apontar para a mesma pasta Laravel utilizada pelo PHP.
+      - ./project:/var/www/html # [NÃO ALTERAR] Deve apontar para a mesma pasta utilizada pelo PHP.
     ports:
       - "80:80" # [VÁRIOS PROJETOS] OBRIGATÓRIO mudar a porta da esquerda se houver conflito com outro projeto.
     networks:
-      - laravel_network # [VÁRIOS PROJETOS] Pode repetir se cada projeto tiver sua própria rede.
+      - php_network # [VÁRIOS PROJETOS] Pode repetir se cada projeto tiver sua própria rede.
     depends_on:
-      - laravel_php # [NÃO ALTERAR] Deve corresponder ao nome do serviço PHP.
+      - php # [NÃO ALTERAR] Deve corresponder ao nome do serviço PHP.
 
   # MySQL
-  laravel_mysql: # [VÁRIOS PROJETOS] Pode manter o mesmo nome se cada projeto tiver sua própria rede.
+  mysql: # [VÁRIOS PROJETOS] Pode manter o mesmo nome se cada projeto tiver sua própria rede.
     image: mysql:9.7.2 # [NÃO ALTERAR] Imagem do MySQL.
-    container_name: laravel_mysql # [VÁRIOS PROJETOS] OBRIGATÓRIO mudar para um nome exclusivo em cada projeto.
+    container_name: meu_projeto_mysql # [VÁRIOS PROJETOS] OBRIGATÓRIO mudar para um nome exclusivo em cada projeto.
     ports:
       - "3306:3306" # [VÁRIOS PROJETOS] OBRIGATÓRIO mudar a porta da esquerda se houver conflito com outro projeto.
     environment:
       MYSQL_ROOT_PASSWORD: root # [OPCIONAL] Defina uma senha segura, principalmente fora do ambiente local.
-      MYSQL_DATABASE: laravel # [OPCIONAL] Altere para o banco de dados do projeto.
-      MYSQL_USER: laravel # [OPCIONAL] Altere para o usuário do banco.
-      MYSQL_PASSWORD: laravel # [OPCIONAL] Altere para a senha do usuário.
+      MYSQL_DATABASE: meu_banco # [OPCIONAL] Altere para o banco de dados do projeto.
+      MYSQL_USER: meu_usuario # [OPCIONAL] Altere para o usuário do banco.
+      MYSQL_PASSWORD: minha_senha # [OPCIONAL] Altere para a senha do usuário.
     networks:
-      - laravel_network # [VÁRIOS PROJETOS] Pode repetir se cada projeto tiver sua própria rede.
+      - php_network # [VÁRIOS PROJETOS] Pode repetir se cada projeto tiver sua própria rede.
     volumes:
       - mysql_data:/var/lib/mysql # [VÁRIOS PROJETOS] OBRIGATÓRIO usar um nome exclusivo para cada projeto.
 
 # network
 networks:
-  laravel_network: # [VÁRIOS PROJETOS] Pode repetir se cada projeto tiver sua própria rede.
+  php_network: # [VÁRIOS PROJETOS] Pode repetir se cada projeto tiver sua própria rede.
     driver: bridge
-    name: laravel_network # [VÁRIOS PROJETOS] OBRIGATÓRIO mudar para um nome exclusivo em cada projeto.
+    name: meu_projeto_network # [VÁRIOS PROJETOS] OBRIGATÓRIO mudar para um nome exclusivo em cada projeto.
 
 # volumes
 volumes:
